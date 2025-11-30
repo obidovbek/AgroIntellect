@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroAI Maslahatchi - Taqdimot</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F3F4F6;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            height: 300px;
+            margin: 0 auto;
+        }
+
+        .chat-bubble {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .chat-user {
+            background-color: #10B981;
+            color: white;
+            align-self: flex-end;
+            margin-left: auto;
+            border-bottom-right-radius: 2px;
+        }
+
+        .chat-ai {
+            background-color: #E5E7EB;
+            color: #1F2937;
+            align-self: flex-start;
+            margin-right: auto;
+            border-bottom-left-radius: 2px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .step-line {
+            position: absolute;
+            left: 24px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #E5E7EB;
+            z-index: 0;
+        }
+
+        /* Custom scrollbar for chat */
+        .chat-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chat-scroll::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        .chat-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+    </style>
+
+    <!-- Chosen Palette: Agro Green & Trust Blue -->
+    <!-- Primary: #10B981 (Emerald 500) - Represents Growth/Agro -->
+    <!-- Secondary: #1F2937 (Gray 800) - Represents Text/Details -->
+    <!-- Background: #F3F4F6 (Gray 100) - Clean, Professional base -->
+    <!-- Accent: #3B82F6 (Blue 500) - Represents Technology/Trust -->
+
+    <!-- Application Structure Plan: 
+         The Single Page Application is designed as a Pitch/Demo Landing Page tailored for a Hackathon presentation.
+         1. Hero Section: Immediate Value Proposition (Problem -> AI Solution).
+         2. Concept Comparison: Visual "Old Way" vs "New AgroAI Way" to highlight efficiency.
+         3. Interactive Demo (The Core): A tabbed interface simulating the two main user groups:
+            - 'Fermer' (Client): Chat interface with calculator and document checker.
+            - 'Bankir' (Employee): Copilot interface for generating memos and analysis.
+            This interactive section proves the concept is "Real" and not just slides.
+         4. Team & Expertise: Showcasing specific high-level credentials to build trust in execution capability.
+         5. Technical Implementation: Flowchart-style HTML blocks showing the architecture (No magic, just logic).
+         6. Roadmap: Timeline for realistic deployment.
+    -->
+
+    <!-- Visualization & Content Choices:
+         - Stress Test Chart (Donut): Shows 'Loan vs Income' visually to validate the "Safety" feature mentioned in the report.
+         - Financial Projection (Bar): Used in the Banker view to show "Before/After" loan impact.
+         - Logic: Uses Chart.js for all data viz (No SVG).
+         - Icons: Unicode characters used instead of SVG for lightweight, clean visuals.
+         - Justification: The goal is to show a working MVP. The charts dynamically update based on the "Simulated" chat interactions to prove the logic exists.
+    -->
+
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+
+<body class="text-gray-800">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center gap-2">
+                        <span class="text-3xl">🌱</span>
+                        <span class="font-bold text-xl tracking-tight text-green-700">AgroAI Maslahatchi</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#muammo"
+                        class="text-gray-500 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium">Muammo &
+                        Yechim</a>
+                    <a href="#demo"
+                        class="text-white bg-green-600 hover:bg-green-700 px-4 py-2 rounded-md text-sm font-medium transition">Live
+                        Demo</a>
+                    <a href="#tech"
+                        class="text-gray-500 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium">Texnologiya</a>
+                    <a href="#jamoa"
+                        class="text-gray-500 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium">Jamoa</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="relative z-10 pb-8 bg-white sm:pb-16 md:pb-20 lg:max-w-2xl lg:w-full lg:pb-28 xl:pb-32">
+                <main class="mt-10 mx-auto max-w-7xl px-4 sm:mt-12 sm:px-6 md:mt-16 lg:mt-20 lg:px-8 xl:mt-28">
+                    <div class="sm:text-center lg:text-left">
+                        <h1 class="text-4xl tracking-tight font-extrabold text-gray-900 sm:text-5xl md:text-6xl">
+                            <span class="block xl:inline">Fermerlar uchun</span>
+                            <span class="block text-green-600 xl:inline">Real AI-Bankir</span>
+                        </h1>
+                        <p
+                            class="mt-3 text-base text-gray-500 sm:mt-5 sm:text-lg sm:max-w-xl sm:mx-auto md:mt-5 md:text-xl lg:mx-0">
+                            Qo'rquv va qog'ozbozlikni yo'qotamiz. Kreditlarni hisoblash, hujjatlarni yig'ish va bankka
+                            tayyor borish uchun sun'iy intellekt yordamchisi.
+                        </p>
+                        <div class="mt-5 sm:mt-8 sm:flex sm:justify-center lg:justify-start">
+                            <div class="rounded-md shadow">
+                                <a href="#demo"
+                                    class="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-green-600 hover:bg-green-700 md:py-4 md:text-lg">
+                                    MVP ni sinab ko'rish
+                                </a>
+                            </div>
+                            <div class="mt-3 sm:mt-0 sm:ml-3">
+                                <a href="#tech"
+                                    class="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-green-700 bg-green-100 hover:bg-green-200 md:py-4 md:text-lg">
+                                    Qanday ishlaydi?
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+        <div class="lg:absolute lg:inset-y-0 lg:right-0 lg:w-1/2 bg-green-50 flex items-center justify-center">
+            <!-- Conceptual Visual using HTML/CSS -->
+            <div class="relative w-full h-full flex items-center justify-center">
+                <div class="grid grid-cols-2 gap-4 p-8 opacity-90">
+                    <div class="bg-white p-6 rounded-xl shadow-lg flex flex-col items-center animate-pulse">
+                        <span class="text-4xl mb-2">🧑‍🌾</span>
+                        <span class="font-bold text-gray-700">Fermer</span>
+                        <span class="text-xs text-center text-gray-500 mt-2">Savollar, Hujjatlar, Hisob-kitob</span>
+                    </div>
+                    <div class="flex items-center justify-center">
+                        <span class="text-4xl text-green-600">➡️ 🤖 ➡️</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg flex flex-col items-center">
+                        <span class="text-4xl mb-2">🏦</span>
+                        <span class="font-bold text-gray-700">Agrobank</span>
+                        <span class="text-xs text-center text-gray-500 mt-2">Tayyor mijoz, Hujjatlar joyida</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Muammo va Yechim Section -->
+    <section id="muammo" class="py-12 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-extrabold text-gray-900">Nega bu zarur?</h2>
+                <p class="mt-4 text-lg text-gray-600">Bugungi kundagi asosiy to'siqlar va bizning yechimimiz.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div
+                    class="bg-white rounded-lg shadow-md p-6 border-l-4 border-red-500 relative overflow-hidden group hover:border-green-500 transition-all duration-300">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition">
+                        <span class="text-6xl">📉</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Muammo: Moliyaviy Savodxonlik</h3>
+                    <p class="text-gray-600 text-sm mb-4">"Menga qaysi kredit to'g'ri keladi? Qancha to'layman?"
+                        Fermerlar hisob-kitobdan qo'rqadi.</p>
+                    <div class="h-px bg-gray-200 w-full my-3"></div>
+                    <h3 class="text-lg font-bold text-green-700 mb-2">Yechim: AI Konsultant</h3>
+                    <p class="text-gray-600 text-sm">Oddiy tilda suhbatlashib, eng mos mahsulotni tanlab beradi va oylik
+                        to'lovlarni aniq hisoblaydi.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div
+                    class="bg-white rounded-lg shadow-md p-6 border-l-4 border-red-500 relative overflow-hidden group hover:border-green-500 transition-all duration-300">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition">
+                        <span class="text-6xl">📑</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Muammo: Hujjatlar Chalkashligi</h3>
+                    <p class="text-gray-600 text-sm mb-4">Mijoz bankka 3-4 marta qatnaydi, chunki har safar biror hujjat
+                        kam bo'ladi.</p>
+                    <div class="h-px bg-gray-200 w-full my-3"></div>
+                    <h3 class="text-lg font-bold text-green-700 mb-2">Yechim: Smart Checklist</h3>
+                    <p class="text-gray-600 text-sm">Mijoz turi va kredit maqsadiga qarab, AI aniq ro'yxat (checklist)
+                        shakllantirib beradi.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div
+                    class="bg-white rounded-lg shadow-md p-6 border-l-4 border-red-500 relative overflow-hidden group hover:border-green-500 transition-all duration-300">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition">
+                        <span class="text-6xl">⏳</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Muammo: Xodim Vaqti</h3>
+                    <p class="text-gray-600 text-sm mb-4">Bank xodimlari bir xil savollarga javob berish va
+                        ma'lumotlarni qo'lda kiritish bilan band.</p>
+                    <div class="h-px bg-gray-200 w-full my-3"></div>
+                    <h3 class="text-lg font-bold text-green-700 mb-2">Yechim: Bank Copilot</h3>
+                    <p class="text-gray-600 text-sm">Mijoz ma'lumotlari asosida tayyor "Credit Memo" draftini 1 soniyada
+                        yozib beradi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE DEMO SECTION -->
+    <section id="demo" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10 text-center">
+                <span class="text-green-600 font-semibold tracking-wide uppercase">Real Vaqt Rejimida</span>
+                <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">MVP Demo: Qanday ishlaydi?</h2>
+                <p class="mt-4 max-w-2xl text-xl text-gray-500 mx-auto">
+                    Quyida ikki xil rejimni sinab ko'ring: Fermer (mijoz) va Bankir (xodim).
+                </p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex justify-center mb-8">
+                <div class="bg-gray-100 p-1 rounded-lg flex space-x-1">
+                    <button id="btn-fermer" onclick="switchTab('fermer')"
+                        class="px-6 py-2 rounded-md bg-white shadow-sm text-green-700 font-bold transition-all">
+                        👨‍🌾 Fermer Rejimi
+                    </button>
+                    <button id="btn-bankir" onclick="switchTab('bankir')"
+                        class="px-6 py-2 rounded-md text-gray-500 hover:text-gray-700 font-medium transition-all">
+                        👔 Bankir (Copilot)
+                    </button>
+                </div>
+            </div>
+
+            <!-- FERMER VIEW -->
+            <div id="view-fermer" class="grid grid-cols-1 lg:grid-cols-12 gap-6 h-[600px]">
+
+                <!-- Chat Interface -->
+                <div
+                    class="lg:col-span-5 bg-gray-50 border border-gray-200 rounded-2xl flex flex-col shadow-inner overflow-hidden">
+                    <div class="bg-green-600 p-4 text-white flex justify-between items-center">
+                        <div class="flex items-center gap-2">
+                            <span class="bg-white text-green-600 rounded-full p-1 text-xs">AI</span>
+                            <span class="font-semibold">AgroAI Maslahatchi</span>
+                        </div>
+                        <button onclick="resetChat()"
+                            class="text-xs bg-green-700 hover:bg-green-800 px-2 py-1 rounded">Yangilash ⟳</button>
+                    </div>
+
+                    <!-- Chat History -->
+                    <div id="chat-box" class="flex-1 p-4 overflow-y-auto chat-scroll flex flex-col gap-3">
+                        <div class="chat-bubble chat-ai">
+                            Assalomu alaykum! Men Agrobank AI yordamchisiman. Sizga qanday yordam bera olaman?
+                        </div>
+                    </div>
+
+                    <!-- Input Area (Simulated Scenarios) -->
+                    <div class="p-4 bg-white border-t border-gray-200">
+                        <p class="text-xs text-gray-400 mb-2">Demo uchun ssenariy tanlang:</p>
+                        <div class="flex gap-2 overflow-x-auto pb-2">
+                            <button onclick="runScenario('texnika')"
+                                class="whitespace-nowrap px-3 py-2 bg-green-50 text-green-700 text-sm rounded-lg border border-green-200 hover:bg-green-100 transition">
+                                🚜 Texnika krediti
+                            </button>
+                            <button onclick="runScenario('aylanma')"
+                                class="whitespace-nowrap px-3 py-2 bg-blue-50 text-blue-700 text-sm rounded-lg border border-blue-200 hover:bg-blue-100 transition">
+                                💰 Aylanma mablag'
+                            </button>
+                            <button onclick="runScenario('hujjat')"
+                                class="whitespace-nowrap px-3 py-2 bg-yellow-50 text-yellow-700 text-sm rounded-lg border border-yellow-200 hover:bg-yellow-100 transition">
+                                📄 Hujjatlar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dynamic Data Visualization Panel -->
+                <div class="lg:col-span-7 bg-white border border-gray-200 rounded-2xl p-6 shadow-sm flex flex-col">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4 border-b pb-2 flex items-center gap-2">
+                        <span>📊</span> Tahlil va Hisob-kitob
+                    </h3>
+
+                    <div id="empty-state" class="flex-1 flex flex-col items-center justify-center text-gray-400">
+                        <span class="text-5xl mb-4">👋</span>
+                        <p>Chatda ssenariy tanlang, natijasini shu yerda ko'rasiz.</p>
+                    </div>
+
+                    <div id="data-state" class="hidden h-full flex flex-col">
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div class="bg-blue-50 p-4 rounded-xl">
+                                <span class="text-xs text-blue-500 uppercase font-bold">Oylik To'lov (Taxminiy)</span>
+                                <div id="monthly-payment" class="text-2xl font-bold text-gray-800">0 so'm</div>
+                            </div>
+                            <div class="bg-green-50 p-4 rounded-xl">
+                                <span class="text-xs text-green-500 uppercase font-bold">Tavsiya etilgan Mahsulot</span>
+                                <div id="product-name" class="text-lg font-bold text-gray-800">-</div>
+                            </div>
+                        </div>
+
+                        <div class="flex-1 min-h-0">
+                            <p class="text-sm text-gray-600 mb-2 text-center font-medium">To'lov Qobiliyati Stress-Testi
+                            </p>
+                            <div class="chart-container">
+                                <canvas id="farmerChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div id="docs-list"
+                            class="hidden mt-4 bg-yellow-50 p-4 rounded-lg text-sm border border-yellow-200">
+                            <strong>Kerakli Hujjatlar:</strong>
+                            <ul class="list-disc ml-5 mt-1 text-gray-700">
+                                <li>Pasport nusxasi</li>
+                                <li>Yer egalik guvohnomasi</li>
+                                <li>Daromadlar to'g'risida ma'lumotnoma (6 oylik)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BANKER VIEW (COPILOT) -->
+            <div id="view-bankir" class="hidden grid-cols-1 lg:grid-cols-2 gap-8 h-[600px]">
+
+                <!-- Input Form -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
+                        <span>🏦</span> Kredit Arizasi Ma'lumotlari
+                    </h3>
+                    <p class="text-sm text-gray-500 mb-6">Mijoz ma'lumotlarini kiriting va AI yordamida "Credit Memo"
+                        hosil qiling.</p>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Mijoz Turi va Hudud</label>
+                            <select id="bank-client-type"
+                                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border bg-gray-50">
+                                <option>Fermer Xo'jaligi - Farg'ona, Bag'dod</option>
+                                <option>MCHJ - Toshkent vil, Zangiota</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Kredit Maqsadi</label>
+                            <input type="text" value="15 gektar paxta uchun yangi traktor va sug'orish tizimi"
+                                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border bg-gray-50">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Yillik Tushum</label>
+                                <input type="text" value="850 mln so'm"
+                                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border bg-gray-50">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">So'ralayotgan Summa</label>
+                                <input type="text" value="300 mln so'm"
+                                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border bg-gray-50">
+                            </div>
+                        </div>
+
+                        <button onclick="generateMemo()"
+                            class="w-full mt-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-lg shadow transition flex justify-center items-center gap-2">
+                            <span>⚡</span> Draft Memo Generatsiya Qilish
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Output Area -->
+                <div class="bg-gray-50 p-6 rounded-2xl shadow-inner border border-gray-200 flex flex-col">
+                    <h3 class="text-sm font-bold text-gray-500 uppercase tracking-wide mb-2">AI Tomonidan Yaratilgan
+                        Hujjat (Draft)</h3>
+                    <div id="memo-output"
+                        class="flex-1 bg-white p-4 rounded-lg border border-gray-200 font-mono text-sm text-gray-700 overflow-y-auto leading-relaxed relative">
+                        <div class="absolute inset-0 flex items-center justify-center text-gray-300 pointer-events-none"
+                            id="memo-placeholder">
+                            Natija shu yerda paydo bo'ladi...
+                        </div>
+                        <!-- Content will be injected here -->
+                    </div>
+                    <div class="mt-4 flex justify-end gap-2">
+                        <button
+                            class="text-sm text-gray-600 hover:text-gray-900 bg-white border px-3 py-1 rounded">Nusxalash</button>
+                        <button class="text-sm text-white bg-green-600 px-3 py-1 rounded hover:bg-green-700">Tasdiqlash
+                            & Print</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="jamoa" class="py-12 bg-white border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-extrabold text-gray-900">Jamoa Kompetensiyasi</h2>
+                <p class="mt-4 text-gray-600">Nega aynan biz bu muammoni hal qila olamiz?</p>
+            </div>
+
+            <div
+                class="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden max-w-4xl mx-auto flex flex-col md:flex-row">
+                <div class="md:w-1/3 bg-green-600 p-8 flex flex-col justify-center items-center text-white text-center">
+                    <div
+                        class="w-24 h-24 bg-white rounded-full flex items-center justify-center text-4xl mb-4 text-green-600 shadow-inner">
+                        👨‍💻
+                    </div>
+                    <h3 class="text-2xl font-bold">Asosiy Dasturchi & AI Lead</h3>
+                    <p class="text-green-100 mt-2">PhD Researcher</p>
+                </div>
+                <div class="md:w-2/3 p-8">
+                    <h4 class="text-lg font-bold text-gray-800 mb-4">Tajriba va Yutuqlar:</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-2">✓</span>
+                            <span class="text-gray-600"><strong>Farg'ona Davlat Texnika Universiteti:</strong> Asosiy
+                                dasturchi.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-2">✓</span>
+                            <span class="text-gray-600"><strong>Italiya Turin Politexnika Universiteti:</strong> PhD
+                                tadqiqotchi (Researcher).</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-2">✓</span>
+                            <span class="text-gray-600"><strong>Najot Ta'lim:</strong> O'qituvchi (Mentor).</span>
+                        </li>
+                    </ul>
+
+                    <h4 class="text-lg font-bold text-gray-800 mt-6 mb-4">Texnologik Stack:</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span
+                            class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm font-mono border">React.js</span>
+                        <span
+                            class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm font-mono border">Node.js</span>
+                        <span
+                            class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm font-mono border">PostgreSQL</span>
+                        <span
+                            class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm font-mono border">Docker</span>
+                        <span
+                            class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm font-mono border">Kubernetes</span>
+                        <span
+                            class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-mono border border-green-200">LLM/OpenAI
+                            API</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Architecture & Roadmap -->
+    <section id="tech" class="py-12 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Implementation Plan -->
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">Texnik Amalga Oshirish</h3>
+                    <div class="relative pl-8 space-y-8">
+                        <div class="step-line"></div>
+
+                        <div class="relative">
+                            <div class="absolute -left-10 bg-green-500 h-6 w-6 rounded-full border-4 border-white">
+                            </div>
+                            <h4 class="font-bold text-gray-900">1. Ma'lumotlar Bazasi (Postgres)</h4>
+                            <p class="text-sm text-gray-600">Bank mahsulotlari (foiz, muddat) va mijoz shablonlarini
+                                tuzish.</p>
+                        </div>
+
+                        <div class="relative">
+                            <div class="absolute -left-10 bg-green-500 h-6 w-6 rounded-full border-4 border-white">
+                            </div>
+                            <h4 class="font-bold text-gray-900">2. Backend Logic (Node.js)</h4>
+                            <p class="text-sm text-gray-600">Kredit kalkulyatori formulalari va hujjatlar filtrlash
+                                logikasi. LLM uchun Context boshqaruvi.</p>
+                        </div>
+
+                        <div class="relative">
+                            <div class="absolute -left-10 bg-blue-500 h-6 w-6 rounded-full border-4 border-white"></div>
+                            <h4 class="font-bold text-gray-900">3. AI Integratsiya (LLM)</h4>
+                            <p class="text-sm text-gray-600">Prompt Engineering: "Bankir persona". Rasmiy matnni
+                                soddalashtirish va Memo yozish.</p>
+                        </div>
+
+                        <div class="relative">
+                            <div class="absolute -left-10 bg-green-500 h-6 w-6 rounded-full border-4 border-white">
+                            </div>
+                            <h4 class="font-bold text-gray-900">4. Frontend (React/Web)</h4>
+                            <p class="text-sm text-gray-600">Agrobank ilovasiga integratsiya qilinadigan interfeys va
+                                vizualizatsiya.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Roadmap -->
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">Yo'l Xaritasi (Roadmap)</h3>
+                    <div class="space-y-4">
+                        <div
+                            class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-green-500 flex justify-between items-center">
+                            <div>
+                                <span class="text-xs font-bold text-green-600 uppercase">Hozir</span>
+                                <h4 class="font-bold">Idea & Prototype</h4>
+                                <p class="text-sm text-gray-500">Hackathon doirasida MVP (Chat + Kalkulyator).</p>
+                            </div>
+                            <span class="text-2xl">💡</span>
+                        </div>
+                        <div
+                            class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-blue-500 flex justify-between items-center opacity-80">
+                            <div>
+                                <span class="text-xs font-bold text-blue-600 uppercase">1 Oy</span>
+                                <h4 class="font-bold">Pilot & Testing</h4>
+                                <p class="text-sm text-gray-500">Agrobank ma'lumotlari bilan to'ldirish va 50 ta
+                                    fermerda sinash.</p>
+                            </div>
+                            <span class="text-2xl">🧪</span>
+                        </div>
+                        <div
+                            class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-gray-300 flex justify-between items-center opacity-60">
+                            <div>
+                                <span class="text-xs font-bold text-gray-600 uppercase">3 Oy</span>
+                                <h4 class="font-bold">Launch & Scale</h4>
+                                <p class="text-sm text-gray-500">Filiallar kiosklariga va mobil ilovaga integratsiya.
+                                </p>
+                            </div>
+                            <span class="text-2xl">🚀</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-gray-400">Agrobank Hackathon 2024 uchun maxsus tayyorlandi.</p>
+            <p class="mt-2 font-bold">AgroAI Maslahatchi jamoasi</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // State Management
+        let currentTab = 'fermer';
+        let chatHistory = [];
+        let loanAmount = 0;
+        let farmerChart = null;
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initial render if needed
+        });
+
+        // Tab Switching Logic
+        function switchTab(tab) {
+            currentTab = tab;
+            const fermerView = document.getElementById('view-fermer');
+            const bankirView = document.getElementById('view-bankir');
+            const btnFermer = document.getElementById('btn-fermer');
+            const btnBankir = document.getElementById('btn-bankir');
+
+            if (tab === 'fermer') {
+                fermerView.classList.remove('hidden');
+                fermerView.classList.add('grid');
+                bankirView.classList.add('hidden');
+                bankirView.classList.remove('grid');
+
+                btnFermer.classList.add('bg-white', 'shadow-sm', 'text-green-700');
+                btnFermer.classList.remove('text-gray-500');
+                btnBankir.classList.remove('bg-white', 'shadow-sm', 'text-green-700');
+                btnBankir.classList.add('text-gray-500');
+            } else {
+                fermerView.classList.add('hidden');
+                fermerView.classList.remove('grid');
+                bankirView.classList.remove('hidden');
+                bankirView.classList.add('grid');
+
+                btnBankir.classList.add('bg-white', 'shadow-sm', 'text-green-700');
+                btnBankir.classList.remove('text-gray-500');
+                btnFermer.classList.remove('bg-white', 'shadow-sm', 'text-green-700');
+                btnFermer.classList.add('text-gray-500');
+            }
+        }
+
+        // Chat Logic
+        function addMessage(text, sender) {
+            const chatBox = document.getElementById('chat-box');
+            const div = document.createElement('div');
+            div.className = `chat-bubble ${sender === 'user' ? 'chat-user' : 'chat-ai'}`;
+            div.textContent = text;
+            chatBox.appendChild(div);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function resetChat() {
+            const chatBox = document.getElementById('chat-box');
+            chatBox.innerHTML = '<div class="chat-bubble chat-ai">Assalomu alaykum! Men Agrobank AI yordamchisiman. Sizga qanday yordam bera olaman?</div>';
+            document.getElementById('empty-state').classList.remove('hidden');
+            document.getElementById('data-state').classList.add('hidden');
+            document.getElementById('data-state').classList.remove('flex');
+        }
+
+        // SCENARIO SIMULATION
+        function runScenario(type) {
+            // 1. User Message
+            let userText = "";
+            let aiResponse = "";
+            let calculation = {};
+
+            if (type === 'texnika') {
+                userText = "Yangi traktor olmoqchiman. 5 gektar paxta yerim bor. Kredit shartlarini bilsam bo'ladimi?";
+                aiResponse = "Tushunarli. Agrobankda 'Texnika Lizing' mahsuloti sizga mos keladi. \n\nAgar 300 mln so'm 3 yilga olsangiz, yillik 22%. Boshlang'ich to'lov 25%. \n\nOylik to'lovingizni hisoblab chiqdim:";
+                calculation = {
+                    amount: "300,000,000",
+                    monthly: "10,200,000",
+                    product: "Agro-Texnika 36",
+                    stressData: [35, 45, 20] // Loan, Expense, Profit
+                };
+            } else if (type === 'aylanma') {
+                userText = "Urug' va o'g'it uchun pul kerak. 6 oyga.";
+                aiResponse = "Buning uchun 'Agro-Aylanma' krediti mavjud. Garov talab etilmaydi (sug'urta polisi yetarli). \n\n50 mln so'm uchun hisob-kitob:";
+                calculation = {
+                    amount: "50,000,000",
+                    monthly: "9,100,000",
+                    product: "Tezkor Aylanma",
+                    stressData: [15, 60, 25]
+                };
+            } else if (type === 'hujjat') {
+                userText = "Kredit olish uchun qanday hujjatlar kerak?";
+                aiResponse = "Hujjatlar ro'yxatini shakllantirdim. Buni yuklab olishingiz mumkin:";
+                calculation = {
+                    amount: "-",
+                    monthly: "-",
+                    product: "Barcha Mahsulotlar",
+                    stressData: [0, 0, 0], // No chart needed really, but kept for structure
+                    showDocs: true
+                };
+            }
+
+            addMessage(userText, 'user');
+
+            // Simulate AI typing delay
+            setTimeout(() => {
+                addMessage(aiResponse, 'ai');
+                updateDashboard(calculation);
+            }, 800);
+        }
+
+        // Dashboard Update Logic
+        function updateDashboard(data) {
+            document.getElementById('empty-state').classList.add('hidden');
+            document.getElementById('data-state').classList.remove('hidden');
+            document.getElementById('data-state').classList.add('flex');
+
+            document.getElementById('monthly-payment').textContent = data.monthly + (data.monthly !== '-' ? " so'm" : "");
+            document.getElementById('product-name').textContent = data.product;
+
+            if (data.showDocs) {
+                document.getElementById('docs-list').classList.remove('hidden');
+                // Hide chart for doc scenario
+                if (farmerChart) farmerChart.destroy();
+            } else {
+                document.getElementById('docs-list').classList.add('hidden');
+                renderFarmerChart(data.stressData);
+            }
+        }
+
+        // Chart Rendering (Stress Test)
+        function renderFarmerChart(dataValues) {
+            const ctx = document.getElementById('farmerChart').getContext('2d');
+
+            if (farmerChart) {
+                farmerChart.destroy();
+            }
+
+            farmerChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Kredit To\'lovi', 'Xarajatlar', 'Sof Foyda (Zaxira)'],
+                    datasets: [{
+                        data: dataValues,
+                        backgroundColor: [
+                            '#EF4444', // Red for Loan
+                            '#F59E0B', // Orange for Expense
+                            '#10B981'  // Green for Profit
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        title: {
+                            display: true,
+                            text: 'Oylik Daromad Taqsimoti (Stress Test)',
+                            font: { size: 14 }
+                        }
+                    }
+                }
+            });
+        }
+
+        // BANKER COPILOT LOGIC
+        function generateMemo() {
+            const outputDiv = document.getElementById('memo-output');
+            const placeholder = document.getElementById('memo-placeholder');
+            const type = document.getElementById('bank-client-type').value;
+
+            placeholder.style.display = 'none';
+            outputDiv.innerHTML = '<div class="animate-pulse text-green-600">AI tahlil qilmoqda va yozmoqda...</div>';
+
+            setTimeout(() => {
+                const draftText = `
+<strong class="text-gray-900">CREDIT MEMORANDUM (DRAFT)</strong><br><br>
+<span class="text-gray-500">SANASI:</span> ${new Date().toLocaleDateString()}<br>
+<span class="text-gray-500">MIJOZ:</span> ${type}<br>
+<hr class="my-2">
+<strong>1. LOYIHA MAQSADI VA ASOSLANISHI</strong><br>
+Mijoz Farg'ona viloyati Bag'dod tumanida faoliyat yurituvchi fermer xo'jaligi hisoblanadi. Asosiy faoliyati 15 gektar maydonda paxta xom-ashyosi yetishtirishdir. 
+Ushbu kredit mablag'i agrotexnik tadbirlarni o'z vaqtida amalga oshirish uchun yangi zamonaviy traktor va tejamkor sug'orish texnologiyalarini xarid qilishga yo'naltiriladi.<br><br>
+
+<strong>2. MOLIYAVIY HOLAT TAHLILI</strong><br>
+Mijozning so'nggi 3 yillik faoliyati barqaror bo'lib, o'rtacha yillik tushum 850 mln so'mni tashkil etadi. Mavjud kredit qarzdorliklari bo'yicha kechikishlar aniqlanmadi (Credit Bureau: Toza).<br>
+Proyekt qilingan DSCR (Debt Service Coverage Ratio): 1.45x (Bank talabi: >1.2x). Bu mijozning kreditni qiyinchiliksiz to'lay olish qobiliyatini ko'rsatadi.<br><br>
+
+<strong>3. GAROV TA'MINOTI</strong><br>
+Kredit ta'minoti sifatida sotib olinayotgan texnika (traktor) va kelgusi hosil sug'urta polisi qabul qilinishi tavsiya etiladi.<br><br>
+<strong>4. XULOSA</strong><br>
+Loyiha o'zini oqlash muddati (Payback period) 24 oyni tashkil etadi. Kredit ajratish maqsadga muvofiq deb topildi.
+                `;
+                outputDiv.innerHTML = draftText;
+            }, 1500);
+        }
+
+    </script>
+</body>
+
+</html>

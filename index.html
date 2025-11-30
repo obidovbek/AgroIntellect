@@ -1,0 +1,340 @@
+<link rel="stylesheet" href="style.css">
+<!-- Font Awesome for Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fa-solid fa-seedling"></i>
+                <span>AgroIntellect</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#muammo">Muammo</a></li>
+                <li><a href="#yechim">Yechim</a></li>
+                <li><a href="#jamoa">Jamoa</a></li>
+                <li><a href="#roadmap">Yo'l Xaritasi</a></li>
+            </ul>
+            <a href="#demo" class="btn btn-primary">Live Demo</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <span class="badge">AI500! Hackathon 2025</span>
+                <h1>Bank Xizmatlarining <br> <span class="gradient-text">Yangi Davri</span></h1>
+                <p class="hero-subtitle">Barcha mijozlar uchun yagona intellektual yechim: Aholi uchun tezkor, Biznes
+                    uchun aniq, Fermer uchun tushunarli.</p>
+                <div class="hero-buttons">
+                    <a href="#demo" class="btn btn-primary btn-lg">MVP ni Sinab Ko'rish <i
+                            class="fa-solid fa-arrow-right"></i></a>
+                    <a href="#yechim" class="btn btn-outline btn-lg">Qanday Ishlaydi?</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <!-- Abstract AI Visualization -->
+                <div class="ai-orb">
+                    <div class="orb-core"></div>
+                    <div class="orb-ring ring-1"></div>
+                    <div class="orb-ring ring-2"></div>
+                    <div class="orb-ring ring-3"></div>
+                    <div class="floating-icon icon-1"><i class="fa-solid fa-user"></i></div>
+                    <div class="floating-icon icon-2"><i class="fa-solid fa-briefcase"></i></div>
+                    <div class="floating-icon icon-3"><i class="fa-solid fa-tractor"></i></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Problem Section -->
+    <section id="muammo" class="section bg-light">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2>Nega Bankka AI Kerak?</h2>
+                <p>Bank tizimidagi tizimli "kasalliklar" va ularning yechimi</p>
+            </div>
+            <div class="cards-grid">
+                <div class="card problem-card">
+                    <div class="card-icon red-icon"><i class="fa-solid fa-headset"></i></div>
+                    <h3>Call-Center Tiqilinchlari</h3>
+                    <p>Mijozlarning oddiy savollari uchun operatorga ulanishi qimmat va uzoq vaqt oladi. Rutin savollar
+                        70% vaqtni egallaydi.</p>
+                </div>
+                <div class="card problem-card">
+                    <div class="card-icon red-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <h3>Raqamli "Jimlik"</h3>
+                    <p>Mobil ilovadagi xatoliklarda mijozga hech qanday tushuntirish berilmaydi. Bu ishonchsizlik va
+                        vahima uyg'otadi.</p>
+                </div>
+                <div class="card problem-card">
+                    <div class="card-icon red-icon"><i class="fa-solid fa-users-slash"></i></div>
+                    <h3>Segmentatsiyasiz Xizmat</h3>
+                    <p>"One-size-fits-all" yondashuvi. Fermerga ham, talabaga ham bir xil murakkab interfeys taklif
+                        qilinadi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section (The Core) -->
+    <section id="yechim" class="section">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2>AgroIntellect: Universal AI Orkestratori</h2>
+                <p>Foydalanuvchini taniydigan va unga moslashadigan yagona AI yadrosi</p>
+            </div>
+
+            <!-- Interactive Demo Tabs -->
+            <div class="demo-wrapper">
+                <div class="tabs-header">
+                    <button class="tab-btn active" data-tab="retail">
+                        <i class="fa-solid fa-user"></i> Smart Retail (Aholi)
+                    </button>
+                    <button class="tab-btn" data-tab="business">
+                        <i class="fa-solid fa-briefcase"></i> Biznes Drayver (SME)
+                    </button>
+                    <button class="tab-btn" data-tab="farmer">
+                        <i class="fa-solid fa-tractor"></i> Agronom-Bankir (Fermer)
+                    </button>
+                </div>
+
+                <div class="tab-content active" id="retail">
+                    <div class="demo-split">
+                        <div class="chat-interface">
+                            <div class="chat-header">
+                                <div class="avatar"><i class="fa-solid fa-robot"></i></div>
+                                <div>
+                                    <h4>AgroIntellect Assistant</h4>
+                                    <span class="status">Online</span>
+                                </div>
+                            </div>
+                            <div class="chat-body" id="chat-retail">
+                                <div class="message ai">
+                                    Assalomu alaykum! Men sizning shaxsiy bank yordamchingizman. Bugun sizga qanday
+                                    yordam bera olaman?
+                                </div>
+                            </div>
+                            <div class="chat-input-area">
+                                <button class="suggestion-btn" onclick="runDemo('retail')">"Humo kartamdan pul yechildi,
+                                    lekin tushmadi"</button>
+                            </div>
+                        </div>
+                        <div class="info-panel">
+                            <h3>Vazifasi: Call-markaz yukini kamaytirish</h3>
+                            <ul class="feature-list">
+                                <li><i class="fa-solid fa-check"></i> <strong>70% Rutin so'rovlar</strong>
+                                    avtomatlashadi</li>
+                                <li><i class="fa-solid fa-check"></i> <strong>Tranzaksiya tahlili:</strong> To'lov
+                                    holatini real vaqtda tekshirish</li>
+                                <li><i class="fa-solid fa-check"></i> <strong>Insoniy til:</strong> Texnik xatolarni
+                                    oddiy tilda tushuntirish</li>
+                            </ul>
+                            <div class="stat-box">
+                                <span class="stat-number">30%</span>
+                                <span class="stat-label">Operator yuki qisqaradi (MVP bosqichida)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="business">
+                    <div class="demo-split">
+                        <div class="chat-interface">
+                            <div class="chat-header">
+                                <div class="avatar business"><i class="fa-solid fa-briefcase"></i></div>
+                                <div>
+                                    <h4>Biznes Hamkor AI</h4>
+                                    <span class="status">Active</span>
+                                </div>
+                            </div>
+                            <div class="chat-body" id="chat-business">
+                                <div class="message ai">
+                                    Xayrli kun! Biznesingizni rivojlantirish bo'yicha yangi imkoniyatlar topdim. Ko'rib
+                                    chiqamizmi?
+                                </div>
+                            </div>
+                            <div class="chat-input-area">
+                                <button class="suggestion-btn" onclick="runDemo('business')">"Menga mos tenderlarni
+                                    ko'rsat"</button>
+                            </div>
+                        </div>
+                        <div class="info-panel">
+                            <h3>Vazifasi: Daromad Generatori</h3>
+                            <ul class="feature-list">
+                                <li><i class="fa-solid fa-check"></i> <strong>Tender Snayperi:</strong> Mos lotlarni
+                                    avtomatik topish</li>
+                                <li><i class="fa-solid fa-check"></i> <strong>Tezkor Kafolat:</strong> Bank kafolatini
+                                    soniyalar ichida rasmiylashtirish</li>
+                                <li><i class="fa-solid fa-check"></i> <strong>Risklarni baholash:</strong> Hamkorlarni
+                                    tekshirish</li>
+                            </ul>
+                            <div class="stat-box">
+                                <span class="stat-number">2x</span>
+                                <span class="stat-label">Savdo hajmi oshishi kutilmoqda</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="farmer">
+                    <div class="demo-split">
+                        <div class="chat-interface">
+                            <div class="chat-header">
+                                <div class="avatar farmer"><i class="fa-solid fa-wheat-awn"></i></div>
+                                <div>
+                                    <h4>Agronom Maslahatchi</h4>
+                                    <span class="status">Dalada</span>
+                                </div>
+                            </div>
+                            <div class="chat-body" id="chat-farmer">
+                                <div class="message ai">
+                                    Hormang, dehqon bobo! Hosil barakali bo'lsin. Kredit yoki agrotexnika bo'yicha
+                                    savolingiz bormi?
+                                </div>
+                            </div>
+                            <div class="chat-input-area">
+                                <button class="suggestion-btn" onclick="runDemo('farmer')">"Paxta uchun kredit
+                                    olmoqchiman, shartlari qanaqa?"</button>
+                            </div>
+                        </div>
+                        <div class="info-panel">
+                            <h3>Vazifasi: Agro-Ekspertiza</h3>
+                            <ul class="feature-list">
+                                <li><i class="fa-solid fa-check"></i> <strong>Sheva tushunish:</strong> Oddiy xalq
+                                    tilida muloqot</li>
+                                <li><i class="fa-solid fa-check"></i> <strong>Agro-Maslahat:</strong> Kreditdan
+                                    tashqari, ekin parvarishi bo'yicha yordam</li>
+                                <li><i class="fa-solid fa-check"></i> <strong>Ovozli rejim:</strong> Yozishni
+                                    bilmaydiganlar uchun (Kelajakda)</li>
+                            </ul>
+                            <div class="stat-box">
+                                <span class="stat-number">100%</span>
+                                <span class="stat-label">Qamrov (Chekka qishloqlargacha)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Section -->
+    <section class="section bg-dark text-white" id="tech">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2>Suveren AI Texnologiyasi</h2>
+                <p>Xavfsizlik va Ishonchlilik - Bizning ustuvor vazifamiz</p>
+            </div>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <i class="fa-solid fa-server"></i>
+                    <h4>On-Premise (Mahalliy)</h4>
+                    <p>Barcha ma'lumotlar Agrobank serverlarida qoladi. Tashqi GPT-4 ga ma'lumot chiqmaydi.</p>
+                </div>
+                <div class="tech-item">
+                    <i class="fa-solid fa-brain"></i>
+                    <h4>Hybrid RAG</h4>
+                    <p>Javoblar faqat bankning tasdiqlangan bazasidan olinadi. "Gallusinatsiya" (yolg'on) yo'q.</p>
+                </div>
+                <div class="tech-item">
+                    <i class="fa-solid fa-language"></i>
+                    <h4>O'zbek Tili Modeli</h4>
+                    <p>Bank terminologiyasi va mahalliy shevalarga (Fine-tuning) maxsus o'qitilgan model.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap Section -->
+    <section id="roadmap" class="section">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2>Amalga Oshirish Rejasi</h2>
+                <p>Realistik Yo'l Xaritasi</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>1-Bosqich: MVP (1-3 oy)</h3>
+                        <p><strong>"Aqlli Qo'llab-quvvatlash"</strong></p>
+                        <ul>
+                            <li>Eng ko'p so'raladigan 50 ta savol bo'yicha AI-bot</li>
+                            <li>Telegram va Web matnli rejim</li>
+                            <li>Maqsad: Operatorlar yukini 30% kamaytirish</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>2-Bosqich: Integratsiya (4-8 oy)</h3>
+                        <p><strong>"Tranzaksiyalar va Ovoz"</strong></p>
+                        <ul>
+                            <li>ABS tizimiga ulanish (balans, o'tkazmalar)</li>
+                            <li>Ovozni tanish (ASR) moduli</li>
+                            <li>Fermer va Biznes agentlarini test qilish</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>3-Bosqich: Ekotizim (9+ oy)</h3>
+                        <p><strong>"To'liq Avtomatlashtirish"</strong></p>
+                        <ul>
+                            <li>Proaktiv maslahatlar (soliq, kredit to'lovi)</li>
+                            <li>To'liq mobil ilova integratsiyasi</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="jamoa" class="section bg-light">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2>Bizning Jamoa</h2>
+                <p>Ushbu murakkab tizimni qura oladigan mutaxassislar</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-img"><i class="fa-solid fa-user-tie"></i></div>
+                    <h3>Ism Familiya</h3>
+                    <p class="role">Backend Architect</p>
+                    <p class="skills">High Load Systems, Microservices</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-img"><i class="fa-solid fa-robot"></i></div>
+                    <h3>Ism Familiya</h3>
+                    <p class="role">AI Engineer</p>
+                    <p class="skills">NLP, Speech Recognition, LLM Fine-tuning</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-img"><i class="fa-solid fa-code"></i></div>
+                    <h3>Ism Familiya</h3>
+                    <p class="role">Frontend Developer</p>
+                    <p class="skills">React, UX/UI, WebSockets</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2025 AgroIntellect. AI500! Hackathon uchun maxsus.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
