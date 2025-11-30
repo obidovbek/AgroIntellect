@@ -1,220 +1,235 @@
-<link rel="stylesheet" href="style.css">
-<!-- Font Awesome for Icons -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroIntellect | Universal AI Banking Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
 </head>
 
 <body>
-
     <!-- Navigation -->
     <nav class="navbar">
         <div class="container nav-container">
             <div class="logo">
-                <i class="fa-solid fa-seedling"></i>
-                <span>AgroIntellect</span>
+                <span class="logo-icon">🌾</span>
+                <span class="logo-text">AgroIntellect</span>
             </div>
-            <ul class="nav-links">
-                <li><a href="#muammo">Muammo</a></li>
-                <li><a href="#yechim">Yechim</a></li>
-                <li><a href="#jamoa">Jamoa</a></li>
-                <li><a href="#roadmap">Yo'l Xaritasi</a></li>
+            <ul class="nav-menu">
+                <li><a href="#home">Bosh sahifa</a></li>
+                <li><a href="#problem">Muammo</a></li>
+                <li><a href="#solution">Yechim</a></li>
+                <li><a href="#agents">AI Agentlar</a></li>
+                <li><a href="#team">Jamoa</a></li>
+                <li><a href="#roadmap">Reja</a></li>
             </ul>
-            <a href="#demo" class="btn btn-primary">Live Demo</a>
+            <button class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <header class="hero">
-        <div class="container hero-content">
-            <div class="hero-text">
-                <span class="badge">AI500! Hackathon 2025</span>
-                <h1>Bank Xizmatlarining <br> <span class="gradient-text">Yangi Davri</span></h1>
-                <p class="hero-subtitle">Barcha mijozlar uchun yagona intellektual yechim: Aholi uchun tezkor, Biznes
-                    uchun aniq, Fermer uchun tushunarli.</p>
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="badge">AI500! Hackathon 2025</div>
+                <h1 class="hero-title">
+                    <span class="gradient-text">AgroIntellect</span><br>
+                    Bank Xizmatlarining Yangi Davri
+                </h1>
+                <p class="hero-subtitle">
+                    Barcha mijozlar uchun yagona intellektual yechim:<br>
+                    <span class="highlight">Aholi</span> uchun tezkor,
+                    <span class="highlight">Biznes</span> uchun aniq,
+                    <span class="highlight">Fermer</span> uchun tushunarli
+                </p>
                 <div class="hero-buttons">
-                    <a href="#demo" class="btn btn-primary btn-lg">MVP ni Sinab Ko'rish <i
-                            class="fa-solid fa-arrow-right"></i></a>
-                    <a href="#yechim" class="btn btn-outline btn-lg">Qanday Ishlaydi?</a>
+                    <a href="#demo" class="btn btn-primary">
+                        <span>Demo ko'rish</span>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </a>
+                    <a href="#problem" class="btn btn-secondary">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path
+                                d="M10 18C14.4183 18 18 14.4183 18 10C18 5.58172 14.4183 2 10 2C5.58172 2 2 5.58172 2 10C2 14.4183 5.58172 18 10 18Z"
+                                stroke="currentColor" stroke-width="2" />
+                            <path d="M10 14V10M10 6H10.01" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" />
+                        </svg>
+                        <span>Batafsil</span>
+                    </a>
+                </div>
+
+                <!-- Stats -->
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number">70%</div>
+                        <div class="stat-label">Call-markaz yukini kamaytirish</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Xizmat ko'rsatish</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">Maxsus AI Agentlar</div>
+                    </div>
                 </div>
             </div>
+
+            <!-- Hero Visual -->
             <div class="hero-visual">
-                <!-- Abstract AI Visualization -->
-                <div class="ai-orb">
-                    <div class="orb-core"></div>
-                    <div class="orb-ring ring-1"></div>
-                    <div class="orb-ring ring-2"></div>
-                    <div class="orb-ring ring-3"></div>
-                    <div class="floating-icon icon-1"><i class="fa-solid fa-user"></i></div>
-                    <div class="floating-icon icon-2"><i class="fa-solid fa-briefcase"></i></div>
-                    <div class="floating-icon icon-3"><i class="fa-solid fa-tractor"></i></div>
+                <div class="floating-card card-1">
+                    <div class="card-icon">👤</div>
+                    <div class="card-text">Smart Retail</div>
                 </div>
+                <div class="floating-card card-2">
+                    <div class="card-icon">💼</div>
+                    <div class="card-text">Biznes Drayver</div>
+                </div>
+                <div class="floating-card card-3">
+                    <div class="card-icon">🌾</div>
+                    <div class="card-text">Agronom-Bankir</div>
+                </div>
+                <div class="ai-orb"></div>
             </div>
         </div>
-    </header>
+    </section>
 
     <!-- Problem Section -->
-    <section id="muammo" class="section bg-light">
+    <section id="problem" class="problem">
         <div class="container">
-            <div class="section-header text-center">
-                <h2>Nega Bankka AI Kerak?</h2>
-                <p>Bank tizimidagi tizimli "kasalliklar" va ularning yechimi</p>
+            <div class="section-header">
+                <span class="section-tag">Muammo</span>
+                <h2 class="section-title">Banklardagi Kundalik <span class="gradient-text">Qiyinchiliklar</span></h2>
+                <p class="section-description">
+                    Bank xizmatları rivojlanmoqda, lekin mijozlar hali ham bir xil muammolarga duch kelmoqda
+                </p>
             </div>
-            <div class="cards-grid">
-                <div class="card problem-card">
-                    <div class="card-icon red-icon"><i class="fa-solid fa-headset"></i></div>
-                    <h3>Call-Center Tiqilinchlari</h3>
-                    <p>Mijozlarning oddiy savollari uchun operatorga ulanishi qimmat va uzoq vaqt oladi. Rutin savollar
-                        70% vaqtni egallaydi.</p>
+
+            <div class="problem-grid">
+                <div class="problem-card glass">
+                    <div class="problem-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <circle cx="24" cy="24" r="20" stroke="url(#gradient1)" stroke-width="2" />
+                            <path d="M24 14V24L30 30" stroke="url(#gradient1)" stroke-width="2"
+                                stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <h3>Uzun Kutish Vaqtlari</h3>
+                    <p>Filial va call-markazlarda navbatlar ortib bormoqda. Oddiy "Balansim qancha?" degan savol uchun
+                        10-15 daqiqa kutish odatiy holga aylangan.</p>
+                    <div class="problem-stat">Mijozlar vaqtining <strong>60%</strong> kutishga ketadi</div>
                 </div>
-                <div class="card problem-card">
-                    <div class="card-icon red-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
-                    <h3>Raqamli "Jimlik"</h3>
-                    <p>Mobil ilovadagi xatoliklarda mijozga hech qanday tushuntirish berilmaydi. Bu ishonchsizlik va
-                        vahima uyg'otadi.</p>
+
+                <div class="problem-card glass">
+                    <div class="problem-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <rect x="10" y="10" width="28" height="28" rx="4" stroke="url(#gradient2)"
+                                stroke-width="2" />
+                            <path d="M18 24L22 28L30 20" stroke="url(#gradient2)" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <circle cx="34" cy="14" r="6" fill="#ff4444" />
+                        </svg>
+                    </div>
+                    <h3>Tushunarsiz Xatoliklar</h3>
+                    <p>Mobil ilovada pul o'tkazmada xatolik yuz bersa, mijoz vahimaga tushadi. "Pul qayerda?",
+                        "Qaytadimi?" — hech narsa tushunarsiz.</p>
+                    <div class="problem-stat"><strong>85%</strong> mijozlar xatolikda filialga keladi</div>
                 </div>
-                <div class="card problem-card">
-                    <div class="card-icon red-icon"><i class="fa-solid fa-users-slash"></i></div>
-                    <h3>Segmentatsiyasiz Xizmat</h3>
-                    <p>"One-size-fits-all" yondashuvi. Fermerga ham, talabaga ham bir xil murakkab interfeys taklif
-                        qilinadi.</p>
+
+                <div class="problem-card glass">
+                    <div class="problem-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <path d="M24 8C15.163 8 8 15.163 8 24C8 32.837 15.163 40 24 40C32.837 40 40 32.837 40 24"
+                                stroke="url(#gradient3)" stroke-width="2" stroke-linecap="round" />
+                            <path d="M24 14V24H34" stroke="url(#gradient3)" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <h3>Bir Xil Yondashuv</h3>
+                    <p>Shaharlik tadbirkor, qishloqdagi fermer va oddiy talaba — hammaga bir xil tizim. Lekin ularnng
+                        ehtiyojlari butunlay boshqa!</p>
+                    <div class="problem-stat">Har bir segment <strong>alohida</strong> til talap etadi</div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Solution Section (The Core) -->
-    <section id="yechim" class="section">
+    <!-- Solution Section -->
+    <section id="solution" class="solution">
         <div class="container">
-            <div class="section-header text-center">
-                <h2>AgroIntellect: Universal AI Orkestratori</h2>
-                <p>Foydalanuvchini taniydigan va unga moslashadigan yagona AI yadrosi</p>
+            <div class="section-header">
+                <span class="section-tag">Yechim</span>
+                <h2 class="section-title">
+                    Universal <span class="gradient-text">AI Orkestratori</span>
+                </h2>
+                <p class="section-description">
+                    Bitta platforma — har bir mijoz uchun shaxsiy yechim
+                </p>
             </div>
 
-            <!-- Interactive Demo Tabs -->
-            <div class="demo-wrapper">
-                <div class="tabs-header">
-                    <button class="tab-btn active" data-tab="retail">
-                        <i class="fa-solid fa-user"></i> Smart Retail (Aholi)
-                    </button>
-                    <button class="tab-btn" data-tab="business">
-                        <i class="fa-solid fa-briefcase"></i> Biznes Drayver (SME)
-                    </button>
-                    <button class="tab-btn" data-tab="farmer">
-                        <i class="fa-solid fa-tractor"></i> Agronom-Bankir (Fermer)
-                    </button>
-                </div>
+            <div class="solution-showcase">
+                <div class="solution-visual">
+                    <div class="central-brain">
+                        <div class="brain-core">
+                            <span class="brain-icon">🧠</span>
+                            <span class="brain-text">AI Yadro</span>
+                        </div>
+                        <div class="connection-line line-1"></div>
+                        <div class="connection-line line-2"></div>
+                        <div class="connection-line line-3"></div>
+                    </div>
 
-                <div class="tab-content active" id="retail">
-                    <div class="demo-split">
-                        <div class="chat-interface">
-                            <div class="chat-header">
-                                <div class="avatar"><i class="fa-solid fa-robot"></i></div>
-                                <div>
-                                    <h4>AgroIntellect Assistant</h4>
-                                    <span class="status">Online</span>
-                                </div>
-                            </div>
-                            <div class="chat-body" id="chat-retail">
-                                <div class="message ai">
-                                    Assalomu alaykum! Men sizning shaxsiy bank yordamchingizman. Bugun sizga qanday
-                                    yordam bera olaman?
-                                </div>
-                            </div>
-                            <div class="chat-input-area">
-                                <button class="suggestion-btn" onclick="runDemo('retail')">"Humo kartamdan pul yechildi,
-                                    lekin tushmadi"</button>
-                            </div>
-                        </div>
-                        <div class="info-panel">
-                            <h3>Vazifasi: Call-markaz yukini kamaytirish</h3>
-                            <ul class="feature-list">
-                                <li><i class="fa-solid fa-check"></i> <strong>70% Rutin so'rovlar</strong>
-                                    avtomatlashadi</li>
-                                <li><i class="fa-solid fa-check"></i> <strong>Tranzaksiya tahlili:</strong> To'lov
-                                    holatini real vaqtda tekshirish</li>
-                                <li><i class="fa-solid fa-check"></i> <strong>Insoniy til:</strong> Texnik xatolarni
-                                    oddiy tilda tushuntirish</li>
-                            </ul>
-                            <div class="stat-box">
-                                <span class="stat-number">30%</span>
-                                <span class="stat-label">Operator yuki qisqaradi (MVP bosqichida)</span>
-                            </div>
-                        </div>
+                    <div class="agent-node node-1" data-agent="retail">
+                        <div class="node-icon">👤</div>
+                        <div class="node-label">Smart Retail</div>
+                    </div>
+                    <div class="agent-node node-2" data-agent="business">
+                        <div class="node-icon">💼</div>
+                        <div class="node-label">Biznes Drayver</div>
+                    </div>
+                    <div class="agent-node node-3" data-agent="agro">
+                        <div class="node-icon">🌾</div>
+                        <div class="node-label">Agronom-Bankir</div>
                     </div>
                 </div>
 
-                <div class="tab-content" id="business">
-                    <div class="demo-split">
-                        <div class="chat-interface">
-                            <div class="chat-header">
-                                <div class="avatar business"><i class="fa-solid fa-briefcase"></i></div>
-                                <div>
-                                    <h4>Biznes Hamkor AI</h4>
-                                    <span class="status">Active</span>
-                                </div>
-                            </div>
-                            <div class="chat-body" id="chat-business">
-                                <div class="message ai">
-                                    Xayrli kun! Biznesingizni rivojlantirish bo'yicha yangi imkoniyatlar topdim. Ko'rib
-                                    chiqamizmi?
-                                </div>
-                            </div>
-                            <div class="chat-input-area">
-                                <button class="suggestion-btn" onclick="runDemo('business')">"Menga mos tenderlarni
-                                    ko'rsat"</button>
+                <div class="solution-description">
+                    <h3>Qanday ishlaydi?</h3>
+                    <div class="steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Avtomatik Tanish</h4>
+                                <p>Mijoz ilovaga kirganida, AI uni avtomatik taniydi va qaysi kategoriyaga mansub
+                                    ekanligini aniqlaydi.</p>
                             </div>
                         </div>
-                        <div class="info-panel">
-                            <h3>Vazifasi: Daromad Generatori</h3>
-                            <ul class="feature-list">
-                                <li><i class="fa-solid fa-check"></i> <strong>Tender Snayperi:</strong> Mos lotlarni
-                                    avtomatik topish</li>
-                                <li><i class="fa-solid fa-check"></i> <strong>Tezkor Kafolat:</strong> Bank kafolatini
-                                    soniyalar ichida rasmiylashtirish</li>
-                                <li><i class="fa-solid fa-check"></i> <strong>Risklarni baholash:</strong> Hamkorlarni
-                                    tekshirish</li>
-                            </ul>
-                            <div class="stat-box">
-                                <span class="stat-number">2x</span>
-                                <span class="stat-label">Savdo hajmi oshishi kutilmoqda</span>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Maxsus Agent Ishga Tushadi</h4>
+                                <p>Aholi uchun — Smart Retail, biznes uchun — Biznes Drayver, fermer uchun —
+                                    Agronom-Bankir agenti aktivlanadi.</p>
                             </div>
                         </div>
-                    </div>
-                </div>
-
-                <div class="tab-content" id="farmer">
-                    <div class="demo-split">
-                        <div class="chat-interface">
-                            <div class="chat-header">
-                                <div class="avatar farmer"><i class="fa-solid fa-wheat-awn"></i></div>
-                                <div>
-                                    <h4>Agronom Maslahatchi</h4>
-                                    <span class="status">Dalada</span>
-                                </div>
-                            </div>
-                            <div class="chat-body" id="chat-farmer">
-                                <div class="message ai">
-                                    Hormang, dehqon bobo! Hosil barakali bo'lsin. Kredit yoki agrotexnika bo'yicha
-                                    savolingiz bormi?
-                                </div>
-                            </div>
-                            <div class="chat-input-area">
-                                <button class="suggestion-btn" onclick="runDemo('farmer')">"Paxta uchun kredit
-                                    olmoqchiman, shartlari qanaqa?"</button>
-                            </div>
-                        </div>
-                        <div class="info-panel">
-                            <h3>Vazifasi: Agro-Ekspertiza</h3>
-                            <ul class="feature-list">
-                                <li><i class="fa-solid fa-check"></i> <strong>Sheva tushunish:</strong> Oddiy xalq
-                                    tilida muloqot</li>
-                                <li><i class="fa-solid fa-check"></i> <strong>Agro-Maslahat:</strong> Kreditdan
-                                    tashqari, ekin parvarishi bo'yicha yordam</li>
-                                <li><i class="fa-solid fa-check"></i> <strong>Ovozli rejim:</strong> Yozishni
-                                    bilmaydiganlar uchun (Kelajakda)</li>
-                            </ul>
-                            <div class="stat-box">
-                                <span class="stat-number">100%</span>
-                                <span class="stat-label">Qamrov (Chekka qishloqlargacha)</span>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>Shaxsiy Yechim</h4>
+                                <p>Har bir agent o'z sohasida mutaxassis. U mijozning tilida gaplashadi va uning
+                                    muammosini tezda hal qiladi.</p>
                             </div>
                         </div>
                     </div>
@@ -223,74 +238,196 @@
         </div>
     </section>
 
-    <!-- Tech Section -->
-    <section class="section bg-dark text-white" id="tech">
+    <!-- AI Agents Section -->
+    <section id="agents" class="agents">
         <div class="container">
-            <div class="section-header text-center">
-                <h2>Suveren AI Texnologiyasi</h2>
-                <p>Xavfsizlik va Ishonchlilik - Bizning ustuvor vazifamiz</p>
+            <div class="section-header">
+                <span class="section-tag">AI Agentlar</span>
+                <h2 class="section-title">
+                    Har Bir Mijoz <span class="gradient-text">O'z Yordamchisini</span> Oladi
+                </h2>
             </div>
-            <div class="tech-grid">
-                <div class="tech-item">
-                    <i class="fa-solid fa-server"></i>
-                    <h4>On-Premise (Mahalliy)</h4>
-                    <p>Barcha ma'lumotlar Agrobank serverlarida qoladi. Tashqi GPT-4 ga ma'lumot chiqmaydi.</p>
-                </div>
-                <div class="tech-item">
-                    <i class="fa-solid fa-brain"></i>
-                    <h4>Hybrid RAG</h4>
-                    <p>Javoblar faqat bankning tasdiqlangan bazasidan olinadi. "Gallusinatsiya" (yolg'on) yo'q.</p>
-                </div>
-                <div class="tech-item">
-                    <i class="fa-solid fa-language"></i>
-                    <h4>O'zbek Tili Modeli</h4>
-                    <p>Bank terminologiyasi va mahalliy shevalarga (Fine-tuning) maxsus o'qitilgan model.</p>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Roadmap Section -->
-    <section id="roadmap" class="section">
-        <div class="container">
-            <div class="section-header text-center">
-                <h2>Amalga Oshirish Rejasi</h2>
-                <p>Realistik Yo'l Xaritasi</p>
-            </div>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>1-Bosqich: MVP (1-3 oy)</h3>
-                        <p><strong>"Aqlli Qo'llab-quvvatlash"</strong></p>
-                        <ul>
-                            <li>Eng ko'p so'raladigan 50 ta savol bo'yicha AI-bot</li>
-                            <li>Telegram va Web matnli rejim</li>
-                            <li>Maqsad: Operatorlar yukini 30% kamaytirish</li>
-                        </ul>
+            <div class="agents-container">
+                <!-- Agent 1: Smart Retail -->
+                <div class="agent-card glass" data-agent="retail">
+                    <div class="agent-header">
+                        <div class="agent-avatar">
+                            <span class="avatar-icon">👤</span>
+                        </div>
+                        <div class="agent-info">
+                            <h3>Smart Retail Agent</h3>
+                            <p class="agent-audience">Aholi uchun • Oddiy mijozlar</p>
+                        </div>
+                        <button class="demo-btn" onclick="openDemo('retail')">
+                            <span>Demo</span>
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M6 12L10 8L6 4" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="agent-mission">
+                        <strong>Vazifa:</strong> Call-markazdagi yuklamani 70% ga kamaytirish va mijozga tushuntirib
+                        berish
+                    </div>
+
+                    <div class="agent-example">
+                        <div class="chat-bubble user">
+                            "Humo kartamdan pul yechildi, lekin Payme'ga tushmadi. Nima bo'ldi?"
+                        </div>
+                        <div class="chat-bubble ai">
+                            "Hurmatli mijoz! ✅ Sizning pul o'tkazmasini tekshirdim. Tranzaksiya bank tomonidan
+                            tasdiqlangan, lekin Humo tizimida qisqa vaqtga ushlanib qolgan. 10-15 daqiqada pul avtomatik
+                            qaytadi yoki manzilga yetib boradi. Xavotir olmang, pulingiz xavfsiz! 💚"
+                        </div>
+                    </div>
+
+                    <div class="agent-benefits">
+                        <div class="benefit-item">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <circle cx="10" cy="10" r="8" stroke="#4ade80" stroke-width="2" />
+                                <path d="M7 10L9 12L13 8" stroke="#4ade80" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                            <span>24/7 javob berish</span>
+                        </div>
+                        <div class="benefit-item">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <circle cx="10" cy="10" r="8" stroke="#4ade80" stroke-width="2" />
+                                <path d="M7 10L9 12L13 8" stroke="#4ade80" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                            <span>Tranzaksiyani jonli kuzatish</span>
+                        </div>
+                        <div class="benefit-item">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <circle cx="10" cy="10" r="8" stroke="#4ade80" stroke-width="2" />
+                                <path d="M7 10L9 12L13 8" stroke="#4ade80" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                            <span>Oddiy tilda tushuntirish</span>
+                        </div>
                     </div>
                 </div>
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>2-Bosqich: Integratsiya (4-8 oy)</h3>
-                        <p><strong>"Tranzaksiyalar va Ovoz"</strong></p>
-                        <ul>
-                            <li>ABS tizimiga ulanish (balans, o'tkazmalar)</li>
-                            <li>Ovozni tanish (ASR) moduli</li>
-                            <li>Fermer va Biznes agentlarini test qilish</li>
-                        </ul>
+
+                <!-- Agent 2: Business Driver -->
+                <div class="agent-card glass featured" data-agent="business">
+                    <div class="featured-badge">⭐ Innovatsiya</div>
+                    <div class="agent-header">
+                        <div class="agent-avatar">
+                            <span class="avatar-icon">💼</span>
+                        </div>
+                        <div class="agent-info">
+                            <h3>Biznes-Drayver Agent</h3>
+                            <p class="agent-audience">Tadbirkorlar uchun • SME</p>
+                        </div>
+                        <button class="demo-btn" onclick="openDemo('business')">
+                            <span>Demo</span>
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M6 12L10 8L6 4" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="agent-mission">
+                        <strong>Vazifa:</strong> AI Tender Snayperi — Biznesga mos davlat xaridlari va tenderlarni
+                        avtomatik topish
+                    </div>
+
+                    <div class="agent-example">
+                        <div class="chat-bubble user">
+                            "Mebel ishlab chiqaraman. Qandaydir tender yoki buyurtma bormi?"
+                        </div>
+                        <div class="chat-bubble ai">
+                            "🎯 Diqqat! Xorazmda 500 mln so'mlik parta yetkazib berish bo'yicha tender chiqdi. Sizning
+                            ishlab chiqarish imkoniyatlaringizga to'liq mos keladi va raqobat past (atiga 3 ta
+                            ishtirokchi). Ariza muddati: 5 kun. Kerakli tayyorgarlik uchun банк kafolatini bir soatda
+                            tayyorlab beramiz! 🚀"
+                        </div>
+                    </div>
+
+                    <div class="agent-benefits">
+                        <div class="benefit-item">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <circle cx="10" cy="10" r="8" stroke="#fbbf24" stroke-width="2" />
+                                <path d="M7 10L9 12L13 8" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                            <span>Tenderlarni avtomatik monitoring</span>
+                        </div>
+                        <div class="benefit-item">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <circle cx="10" cy="10" r="8" stroke="#fbbf24" stroke-width="2" />
+                                <path d="M7 10L9 12L13 8" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                            <span>Bank kafolatni tez rasmiylashtirish</span>
+                        </div>
+                        <div class="benefit-item">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <circle cx="10" cy="10" r="8" stroke="#fbbf24" stroke-width="2" />
+                                <path d="M7 10L9 12L13 8" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                            <span>Real daromad imkoniyatlari</span>
+                        </div>
                     </div>
                 </div>
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>3-Bosqich: Ekotizim (9+ oy)</h3>
-                        <p><strong>"To'liq Avtomatlashtirish"</strong></p>
-                        <ul>
-                            <li>Proaktiv maslahatlar (soliq, kredit to'lovi)</li>
-                            <li>To'liq mobil ilova integratsiyasi</li>
-                        </ul>
+
+                <!-- Agent 3: Agronom-Bankir -->
+                <div class="agent-card glass" data-agent="agro">
+                    <div class="agent-header">
+                        <div class="agent-avatar">
+                            <span class="avatar-icon">🌾</span>
+                        </div>
+                        <div class="agent-info">
+                            <h3>Agronom-Bankir Agent</h3>
+                            <p class="agent-audience">Fermerlar uchun • Qishloq xo'jaligi</p>
+                        </div>
+                        <button class="demo-btn" onclick="openDemo('agro')">
+                            <span>Demo</span>
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M6 12L10 8L6 4" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="agent-mission">
+                        <strong>Vazifa:</strong> Agrobankning agro-ekspertizasini raqamli xizmatga aylantirish
+                    </div>
+
+                    <div class="agent-example">
+                        <div class="chat-bubble user">
+                            "Paxta uchun imtiyozli kredit olmoqchiman, shartlari qanaqa?"
+                        </div>
+                        <div class="chat-bubble ai">
+                            "Assalomu alaykum ака! 🌱 Paxta ekish uchun maxsus dasturimiz bor. Stavka — 12% (oddiy
+                            kreditdan 2 marta arzon). Muddat — 12 oy. Kerakli hujjatlar: Yer shartnomasi va ekin rejasi.
+                            ✅ Qo'shimcha: Qaysi navni ekyapsiz? Sizning mintaqangiz uchun C-6524 yoki Bukhara-8 tavsiya
+                            etaman — hosildorligi 10% yuqori! 💡"
+                        </div>
+                    </div>
+
+                    <div class="agent-benefits">
+                        <div class="benefit-item">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <circle cx="10" cy="10" r="8" stroke="#86efac" stroke-width="2" />
+                                <path d="M7 10L9 12L13 8" stroke="#86efac" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                            <span>Shevada muloqot</span>
+                        </div>
+                        <div class="benefit-item">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <circle cx="10" cy="10" r="8" stroke="#86efac" stroke-width="2" />
+                                <path d="M7 10L9 12L13 8" stroke="#86efac" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                            <span>Moliyaviy + Agrotexnik maslahat</span>
+                        </div>
+                        <div class="benefit-item">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <circle cx="10" cy="10" r="8" stroke="#86efac" stroke-width="2" />
+                                <path d="M7 10L9 12L13 8" stroke="#86efac" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                            <span>Imtiyozli kredit shartlari</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -298,41 +435,431 @@
     </section>
 
     <!-- Team Section -->
-    <section id="jamoa" class="section bg-light">
+    <section id="team" class="team">
         <div class="container">
-            <div class="section-header text-center">
-                <h2>Bizning Jamoa</h2>
-                <p>Ushbu murakkab tizimni qura oladigan mutaxassislar</p>
+            <div class="section-header">
+                <span class="section-tag">Jamoa</span>
+                <h2 class="section-title">Bizning <span class="gradient-text">Jamoamiz</span></h2>
+                <p class="section-description">
+                    AI, FinTech va qishloq xo'jaligi sohasidagi mutaxassislar
+                </p>
             </div>
+
             <div class="team-grid">
-                <div class="team-card">
-                    <div class="team-img"><i class="fa-solid fa-user-tie"></i></div>
-                    <h3>Ism Familiya</h3>
-                    <p class="role">Backend Architect</p>
-                    <p class="skills">High Load Systems, Microservices</p>
+                <!-- Add your actual team members here -->
+                <div class="team-card glass">
+                    <div class="team-avatar">
+                        <span class="avatar-placeholder">👨‍💻</span>
+                    </div>
+                    <h3 class="team-name">To'liq Ism</h3>
+                    <p class="team-role">AI/ML Engineer</p>
+                    <p class="team-skills">Python, TensorFlow, NLP, LLM Fine-tuning</p>
+                    <div class="team-links">
+                        <a href="#" class="team-link">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                                <path
+                                    d="M17.5 3.33333H2.5C1.83333 3.33333 1.33333 3.83333 1.33333 4.5V15.5C1.33333 16.1667 1.83333 16.6667 2.5 16.6667H17.5C18.1667 16.6667 18.6667 16.1667 18.6667 15.5V4.5C18.6667 3.83333 18.1667 3.33333 17.5 3.33333ZM17.5 15.5H2.5V6.66667L10 11.25L17.5 6.66667V15.5ZM10 9.58333L2.5 5H17.5L10 9.58333Z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="team-link">LinkedIn</a>
+                        <a href="#" class="team-link">GitHub</a>
+                    </div>
                 </div>
-                <div class="team-card">
-                    <div class="team-img"><i class="fa-solid fa-robot"></i></div>
-                    <h3>Ism Familiya</h3>
-                    <p class="role">AI Engineer</p>
-                    <p class="skills">NLP, Speech Recognition, LLM Fine-tuning</p>
+
+                <div class="team-card glass">
+                    <div class="team-avatar">
+                        <span class="avatar-placeholder">👨‍💼</span>
+                    </div>
+                    <h3 class="team-name">To'liq Ism</h3>
+                    <p class="team-role">Backend Architect</p>
+                    <p class="team-skills">Node.js, Python, Microservices, Banking APIs</p>
+                    <div class="team-links">
+                        <a href="#" class="team-link">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                                <path
+                                    d="M17.5 3.33333H2.5C1.83333 3.33333 1.33333 3.83333 1.33333 4.5V15.5C1.33333 16.1667 1.83333 16.6667 2.5 16.6667H17.5C18.1667 16.6667 18.6667 16.1667 18.6667 15.5V4.5C18.6667 3.83333 18.1667 3.33333 17.5 3.33333ZM17.5 15.5H2.5V6.66667L10 11.25L17.5 6.66667V15.5ZM10 9.58333L2.5 5H17.5L10 9.58333Z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="team-link">LinkedIn</a>
+                        <a href="#" class="team-link">GitHub</a>
+                    </div>
                 </div>
-                <div class="team-card">
-                    <div class="team-img"><i class="fa-solid fa-code"></i></div>
-                    <h3>Ism Familiya</h3>
-                    <p class="role">Frontend Developer</p>
-                    <p class="skills">React, UX/UI, WebSockets</p>
+
+                <div class="team-card glass">
+                    <div class="team-avatar">
+                        <span class="avatar-placeholder">👩‍💻</span>
+                    </div>
+                    <h3 class="team-name">To'liq Ism</h3>
+                    <p class="team-role">Full-Stack Developer</p>
+                    <p class="team-skills">React, TypeScript, PostgreSQL, REST APIs</p>
+                    <div class="team-links">
+                        <a href="#" class="team-link">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                                <path
+                                    d="M17.5 3.33333H2.5C1.83333 3.33333 1.33333 3.83333 1.33333 4.5V15.5C1.33333 16.1667 1.83333 16.6667 2.5 16.6667H17.5C18.1667 16.6667 18.6667 16.1667 18.6667 15.5V4.5C18.6667 3.83333 18.1667 3.33333 17.5 3.33333ZM17.5 15.5H2.5V6.66667L10 11.25L17.5 6.66667V15.5ZM10 9.58333L2.5 5H17.5L10 9.58333Z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="team-link">LinkedIn</a>
+                        <a href="#" class="team-link">GitHub</a>
+                    </div>
+                </div>
+
+                <div class="team-card glass">
+                    <div class="team-avatar">
+                        <span class="avatar-placeholder">🎨</span>
+                    </div>
+                    <h3 class="team-name">To'liq Ism</h3>
+                    <p class="team-role">UI/UX Designer</p>
+                    <p class="team-skills">Figma, User Research, Design Systems</p>
+                    <div class="team-links">
+                        <a href="#" class="team-link">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                                <path
+                                    d="M17.5 3.33333H2.5C1.83333 3.33333 1.33333 3.83333 1.33333 4.5V15.5C1.33333 16.1667 1.83333 16.6667 2.5 16.6667H17.5C18.1667 16.6667 18.6667 16.1667 18.6667 15.5V4.5C18.6667 3.83333 18.1667 3.33333 17.5 3.33333ZM17.5 15.5H2.5V6.66667L10 11.25L17.5 6.66667V15.5ZM10 9.58333L2.5 5H17.5L10 9.58333Z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="team-link">LinkedIn</a>
+                        <a href="#" class="team-link">Portfolio</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-strength">
+                <h3>Nega aynan bizning jamoa?</h3>
+                <div class="strength-grid">
+                    <div class="strength-item">
+                        <div class="strength-icon">🎯</div>
+                        <h4>Real Tajriba</h4>
+                        <p>Jamoamiz FinTech va AI/ML sohasida 5+ yillik tajribaga ega. Biz ilgari banklar va startaplar
+                            uchun murakkab tizimlar yaratganmiz.</p>
+                    </div>
+                    <div class="strength-item">
+                        <div class="strength-icon">🚀</div>
+                        <h4>Tez Va Samarali</h4>
+                        <p>Biz faqat nazariya bilan cheklanmaymiz. MVP ni 30 kun ichida tayyorlab, real foydalanuvchilar
+                            bilan test qilish imkoniyatiga egamiz.</p>
+                    </div>
+                    <div class="strength-item">
+                        <div class="strength-icon">💡</div>
+                        <h4>Innovation DNA</h4>
+                        <p>Bizning yondashuvimiz — bu nafaqat texnologiya, balki biznes va ijtimoiy ta'sirning
+                            uyg'unligi. Har bir qator kod — foydalanuvchi farovonligi uchun.</p>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- Roadmap Section -->
+    <section id="roadmap" class="roadmap">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Yo'l Xaritasi</span>
+                <h2 class="section-title">
+                    <span class="gradient-text">Rivojlanish Rejasi</span>
+                </h2>
+                <p class="section-description">
+                    G'oyadan to'liq ishlab chiqarishgacha
+                </p>
+            </div>
+
+            <!-- Current Stage Badge -->
+            <div class="current-stage">
+                <div class="stage-badge">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+                        <path d="M8 12L11 15L16 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <span>Hozirgi Bosqich: <strong>Prototip / MVP</strong></span>
+                </div>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item completed">
+                    <div class="timeline-marker">
+                        <div class="timeline-icon">💡</div>
+                    </div>
+                    <div class="timeline-content glass">
+                        <div class="timeline-header">
+                            <h3>G'oya va Tadqiqot</h3>
+                            <span class="timeline-status completed">Yakunlandi</span>
+                        </div>
+                        <p class="timeline-period">1-2 hafta</p>
+                        <ul class="timeline-tasks">
+                            <li>✅ Bank muammolarini tahlil qilish</li>
+                            <li>✅ Mijozlar bilan suhbat va tadqiqot</li>
+                            <li>✅ Texnologik yechimlarni tanlash</li>
+                            <li>✅ Jamoa yig'ish va rolllarni taqsimlash</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item active">
+                    <div class="timeline-marker">
+                        <div class="timeline-icon">🎨</div>
+                        <div class="pulse"></div>
+                    </div>
+                    <div class="timeline-content glass">
+                        <div class="timeline-header">
+                            <h3>Prototip va MVP Yaratish</h3>
+                            <span class="timeline-status active">Hozir</span>
+                        </div>
+                        <p class="timeline-period">1-3 oy</p>
+                        <ul class="timeline-tasks">
+                            <li>✅ Demo veb-sayt yaratish</li>
+                            <li>🔄 AI modelni o'zbek tiliga moslash</li>
+                            <li>🔄 Smart Retail agentni ishlab chiqish</li>
+                            <li>⏳ Test rejimda mijozlar bilan sinov</li>
+                        </ul>
+                        <div class="timeline-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 60%"></div>
+                            </div>
+                            <span class="progress-text">60% tayyor</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <div class="timeline-icon">🔌</div>
+                    </div>
+                    <div class="timeline-content glass">
+                        <div class="timeline-header">
+                            <h3>Integratsiya va Kengaytirish</h3>
+                            <span class="timeline-status pending">Keyingi</span>
+                        </div>
+                        <p class="timeline-period">4-8 oy</p>
+                        <ul class="timeline-tasks">
+                            <li>Bank ABS tizimiga ulanish</li>
+                            <li>Ovozli buyruqlarni qo'shish</li>
+                            <li>Biznes va Agro agentlarni ishga tushirish</li>
+                            <li>Mobil ilovaga to'liq integratsiya</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <div class="timeline-icon">🚀</div>
+                    </div>
+                    <div class="timeline-content glass">
+                        <div class="timeline-header">
+                            <h3>To'liq Ishga Tushirish</h3>
+                            <span class="timeline-status pending">Maqsad</span>
+                        </div>
+                        <p class="timeline-period">9+ oy</p>
+                        <ul class="timeline-tasks">
+                            <li>Barcha filiallarda ishga tushirish</li>
+                            <li>Proaktiv xizmatlar (soliq eslatmalar, kredit takliflari)</li>
+                            <li>Tender monitoring va avtomatlashtirish</li>
+                            <li>To'liq avtomatik ekotizim</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Section -->
+    <section id="tech" class="tech">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Texnologiya</span>
+                <h2 class="section-title">
+                    Qanday <span class="gradient-text">Yaratamiz</span>?
+                </h2>
+                <p class="section-description">
+                    Xavfsiz, tez va ishonchli yechim uchun zamonaviy texnologiyalar
+                </p>
+            </div>
+
+            <div class="tech-stack">
+                <div class="tech-category">
+                    <h3>🤖 AI va Til Modellari</h3>
+                    <div class="tech-items">
+                        <div class="tech-item glass">
+                            <div class="tech-icon">🧠</div>
+                            <h4>O'zbek LLM</h4>
+                            <p>Mahalliy serverda ishlaydigan, O'zbek tiliga moslashtirilgan katta til modeli</p>
+                        </div>
+                        <div class="tech-item glass">
+                            <div class="tech-icon">📚</div>
+                            <h4>RAG (Retrieval)</h4>
+                            <p>Bank hujjatlari va tariflaridan aniq ma'lumot olish tizimi</p>
+                        </div>
+                        <div class="tech-item glass">
+                            <div class="tech-icon">🎤</div>
+                            <h4>Ovoz Tanish</h4>
+                            <p>Sheva va nostandart talaffuzni tushunuvchi ASR texnologiyasi</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tech-category">
+                    <h3>🔒 Xavfsizlik va Infrastruktura</h3>
+                    <div class="tech-items">
+                        <div class="tech-item glass">
+                            <div class="tech-icon">🏢</div>
+                            <h4>On-Premise</h4>
+                            <p>Barcha ma'lumotlar Agrobank serverlarida — tashqariga chiqmaydi</p>
+                        </div>
+                        <div class="tech-item glass">
+                            <div class="tech-icon">🔐</div>
+                            <h4>Shifrlash</h4>
+                            <p>Bank standartlariga mos end-to-end shifrlash</p>
+                        </div>
+                        <div class="tech-item glass">
+                            <div class="tech-icon">⚡</div>
+                            <h4>Tez Javob</h4>
+                            <p>Optimallashtirilgan arxitektura — javob vaqti 2 soniyadan kam</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tech-category">
+                    <h3>💻 Dasturlash va Integratsiya</h3>
+                    <div class="tech-items">
+                        <div class="tech-item glass">
+                            <div class="tech-icon">🐍</div>
+                            <h4>Python + FastAPI</h4>
+                            <p>Backend uchun mikroservis arxitekturasi</p>
+                        </div>
+                        <div class="tech-item glass">
+                            <div class="tech-icon">⚛️</div>
+                            <h4>React / Flutter</h4>
+                            <p>Mobil va veb-interfeys uchun zamonaviy framework</p>
+                        </div>
+                        <div class="tech-item glass">
+                            <div class="tech-icon">🔗</div>
+                            <h4>Banking APIs</h4>
+                            <p>ABS, Uzcard, Humo va boshqa tizimlar bilan integratsiya</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tech-approach">
+                <h3>Bizning Yondashuvimiz</h3>
+                <div class="approach-grid">
+                    <div class="approach-item">
+                        <div class="approach-number">1</div>
+                        <h4>Xavfsizlik Birinchi</h4>
+                        <p>Hech qanday mijoz ma'lumoti bank tashqarisiga chiqmaydi. Tashqi GPT-4 yoki ChatGPT
+                            ishlatilmaydi — faqat mahalliy server.</p>
+                    </div>
+                    <div class="approach-item">
+                        <div class="approach-number">2</div>
+                        <h4>Aniq Javoblar</h4>
+                        <p>Hybrid RAG yordamida AI faqat bankning rasmiy ma'lumotlaridan foydalanadi. "Yolg'on gapirish"
+                            (hallucination) muammosi yo'q.</p>
+                    </div>
+                    <div class="approach-item">
+                        <div class="approach-number">3</div>
+                        <h4>O'zbek Tili</h4>
+                        <p>Model bank terminologiyasi va mahalliy shevalarga maxsus o'qitilgan. Har bir mijoz o'z tilida
+                            gaplashadi.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Modal -->
+    <div id="demoModal" class="modal">
+        <div class="modal-overlay" onclick="closeDemo()"></div>
+        <div class="modal-content glass">
+            <button class="modal-close" onclick="closeDemo()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+            </button>
+
+            <div class="demo-header">
+                <h2 id="demoTitle">AI Agent Demo</h2>
+                <p id="demoSubtitle">Interaktiv sinov rejimi</p>
+            </div>
+
+            <div class="demo-chat">
+                <div id="chatMessages" class="chat-messages">
+                    <!-- Messages will be added dynamically -->
+                </div>
+                <div class="chat-input-container">
+                    <input type="text" id="chatInput" class="chat-input" placeholder="Savolingizni yozing...">
+                    <button class="chat-send" onclick="sendMessage()">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M18 2L9 11M18 2L12 18L9 11M18 2L2 8L9 11" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Footer -->
-    <footer>
-        <div class="container footer-content">
-            <p>&copy; 2025 AgroIntellect. AI500! Hackathon uchun maxsus.</p>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <span class="logo-icon">🌾</span>
+                        <span class="logo-text">AgroIntellect</span>
+                    </div>
+                    <p>Bank xizmatlarining yangi davri</p>
+                </div>
+
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h4>Loyiha</h4>
+                        <ul>
+                            <li><a href="#problem">Muammo</a></li>
+                            <li><a href="#solution">Yechim</a></li>
+                            <li><a href="#agents">AI Agentlar</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Jamoa</h4>
+                        <ul>
+                            <li><a href="#team">A'zolar</a></li>
+                            <li><a href="#roadmap">Yo'l xaritasi</a></li>
+                            <li><a href="#tech">Texnologiya</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Aloqa</h4>
+                        <ul>
+                            <li><a href="mailto:team@agrointellect.uz">Email</a></li>
+                            <li><a href="#">Telegram</a></li>
+                            <li><a href="#">LinkedIn</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2025 AgroIntellect | AI500! Hackathon 2025</p>
+            </div>
         </div>
     </footer>
+
+    <!-- SVG Definitions -->
+    <svg style="display: none;">
+        <defs>
+            <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#6366f1;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#a855f7;stop-opacity:1" />
+            </linearGradient>
+            <linearGradient id="gradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#ec4899;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#f97316;stop-opacity:1" />
+            </linearGradient>
+            <linearGradient id="gradient3" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#10b981;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:1" />
+            </linearGradient>
+        </defs>
+    </svg>
 
     <script src="script.js"></script>
 </body>
